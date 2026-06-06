@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Syne:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #050505;
+    @apply bg-background text-gray-300 font-sans overflow-x-hidden selection:bg-primary/30 selection:text-white;
+    /* Hide default cursor to allow custom cursor */
+    cursor: none;
+  }
+  
+  /* Apply cursor none to everything to avoid native cursor flash */
+  a, button, input, select, textarea, [role="button"], iframe, video, canvas {
+    cursor: none !important;
+  }
+
+  /* Headings utilize Orbitron or Syne */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-orbitron text-white tracking-wide;
+  }
+}
+
+@layer components {
+  /* Premium Glassmorphism styling */
+  .glass-card {
+    @apply bg-black/40 backdrop-blur-lg border border-white/5 rounded-2xl transition-all duration-500 relative overflow-hidden;
+  }
+  
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  }
+
+  .glass-card-hover {
+    @apply hover:border-primary/20 hover:bg-black/60 hover:shadow-neon-purple;
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 10px rgba(192, 132, 252, 0.4), 0 0 20px rgba(168, 85, 247, 0.2);
+  }
+  
+  .glow-text-primary {
+    text-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
+  }
+  
+  .neon-border {
+    border-color: rgba(168, 85, 247, 0.25);
+    box-shadow: inset 0 0 15px rgba(168, 85, 247, 0.05), 0 0 15px rgba(168, 85, 247, 0.05);
+  }
+
+  /* Digital neon badges */
+  .badge-cyber {
+    @apply px-3 py-1 text-xs font-orbitron border border-primary/30 bg-primary/10 text-glow rounded-md tracking-widest uppercase;
+  }
+}
+
+/* Custom Futuristic Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 4px;
+  border: 2px solid #050505;
+  transition: all 0.3s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A855F7;
+  box-shadow: 0 0 10px #A855F7;
+}
+
+/* Utilities */
+.bg-grid-cyber {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(168, 85, 247, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.02) 1px, transparent 1px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glowing energy lines for neural network nodes */
+.energy-line {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, #C084FC, transparent);
+  height: 1px;
+  opacity: 0.3;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}

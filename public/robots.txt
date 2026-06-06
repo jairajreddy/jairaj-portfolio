@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace with your actual domain after deployment (e.g., https://jairajreddy.vercel.app/sitemap.xml)
+Sitemap: https://yourdomain.com/sitemap.xml
